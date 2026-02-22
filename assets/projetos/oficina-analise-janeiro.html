@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axion Intelligence | Executive BI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020617; --card: rgba(15, 23, 42, 0.9);
+            --accent: #38bdf8; --green: #10b981; --red: #f43f5e;
+            --orange: #fbbf24; --text: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: radial-gradient(circle at top right, #1e1b4b, #020617);
+            color: var(--text); padding: 25px; min-height: 100vh;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .header-status {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--card); padding: 20px 30px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-group { display: flex; gap: 10px; }
+        .badge { padding: 8px 15px; border-radius: 50px; font-weight: 800; font-size: 11px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.1); }
+        .status-ok { background: rgba(16, 185, 129, 0.1); color: var(--green); border-color: var(--green); }
+        .status-warn { background: rgba(251, 191, 36, 0.1); color: var(--orange); border-color: var(--orange); }
+
+        /* KPI Cards */
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .card { 
+            background: var(--card); padding: 20px; border-radius: 24px; 
+            border: 1px solid rgba(255,255,255,0.1); transition: 0.3s;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .card h3 { font-size: 10px; color: #94a3b8; text-transform: uppercase; font-weight: 800; margin-bottom: 10px; letter-spacing: 1px; }
+        .card .value { font-size: 26px; font-weight: 800; display: block; }
+
+        .section-box { 
+            background: var(--card); padding: 30px; border-radius: 24px; 
+            border: 1px solid rgba(255,255,255,0.1); margin-bottom: 25px;
+        }
+        .section-box h2 { font-size: 16px; font-weight: 800; margin-bottom: 20px; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+        .section-box h2::before { content: ''; width: 4px; height: 16px; background: var(--accent); border-radius: 4px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-status">
+        <div>
+            <h1 style="font-weight: 800; font-size: 22px;">AXION <span style="color: var(--accent)">MASTER BI</span></h1>
+            <p style="color: #64748b; font-weight: 600;">Competência: <span style="color: #fff">Janeiro 2026</span></p>
+        </div>
+        <div class="badge-group">
+            <div class="badge status-warn">⚠️ PENDÊNCIAS: R$ 850</div>
+            <div class="badge status-ok">✅ OFICINA LUCRATIVA (JAN)</div>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="card">
+            <h3>Faturamento Bruto</h3>
+            <span class="value">R$ 48.120</span>
+            <small style="color: var(--green); font-weight: 800;">Janeiro</small>
+        </div>
+        <div class="card">
+            <h3>Lucro Líquido</h3>
+            <span class="value" style="color: var(--green)">R$ 12.450</span>
+            <small style="color: var(--accent); font-weight: 800;">Margem 26%</small>
+        </div>
+        <div class="card">
+            <h3>Entradas (Veículos)</h3>
+            <span class="value" style="color: var(--accent)">38 Carros</span>
+            <small style="color: #94a3b8;">Fluxo Mensal</small>
+        </div>
+        <div class="card">
+            <h3>Despesas Fixas</h3>
+            <span class="value" style="color: var(--red)">R$ 20.800</span>
+            <small style="color: #94a3b8;">Folha e Aluguel</small>
+        </div>
+        <div class="card">
+            <h3>Operacionais</h3>
+            <span class="value" style="color: var(--orange)">R$ 14.870</span>
+            <small style="color: #94a3b8;">Peças/Serviços</small>
+        </div>
+    </div>
+
+    <div class="section-box">
+        <h2>Evolução Financeira Janeiro (Intervalos 5 Dias)</h2>
+        <canvas id="evolutionChart" height="100"></canvas>
+    </div>
+
+    <div class="grid-2">
+        <div class="section-box">
+            <h2>Divisão de Custos Fixos (Jan)</h2>
+            <canvas id="pieCustos" height="250"></canvas>
+        </div>
+
+        <div class="section-box">
+            <h2>Demanda Técnica em Janeiro</h2>
+            <canvas id="serviceChart" height="250"></canvas>
+        </div>
+    </div>
+
+    <div class="section-box">
+        <h2>Origem do Faturamento - Janeiro (Mix de Vendas)</h2>
+        <div style="max-width: 450px; margin: 0 auto;">
+            <canvas id="pieFaturamento"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    Chart.register(ChartDataLabels);
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.weight = '800';
+
+    // Gráfico 1: Evolução Janeiro (Intervalos atualizados para 31 dias)
+    new Chart(document.getElementById('evolutionChart'), {
+        type: 'line',
+        data: {
+            labels: ['01-05 Jan', '06-10 Jan', '11-15 Jan', '16-20 Jan', '21-25 Jan', '26-31 Jan'],
+            datasets: [{
+                label: 'Faturamento Bruto',
+                data: [9100, 8800, 10500, 9200, 6500, 4020],
+                borderColor: '#38bdf8',
+                borderWidth: 4,
+                pointRadius: 7,
+                pointBackgroundColor: '#38bdf8',
+                fill: false, tension: 0.4
+            }, {
+                label: 'Lucro Líquido',
+                data: [2300, 1950, 3100, 2400, 1500, 1200],
+                borderColor: '#10b981',
+                borderDash: [5, 5],
+                pointRadius: 4,
+                pointBackgroundColor: '#10b981',
+                fill: false, tension: 0.4
+            }]
+        },
+        options: {
+            plugins: { datalabels: { display: false } },
+            scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
+        }
+    });
+
+    // Gráfico 2: Custos Fixos Janeiro
+    new Chart(document.getElementById('pieCustos'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Salários', 'Aluguel', 'Energia/Água', 'Marketing'],
+            datasets: [{
+                data: [14500, 4200, 1200, 900],
+                backgroundColor: ['#f43f5e', '#fbbf24', '#f59e0b', '#38bdf8'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { position: 'bottom' },
+                datalabels: {
+                    color: '#fff',
+                    formatter: (v, ctx) => {
+                        let sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                        return (v * 100 / sum).toFixed(0) + "%";
+                    }
+                }
+            }
+        }
+    });
+
+    // Gráfico 3: Serviços Janeiro
+    new Chart(document.getElementById('serviceChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Suspensão', 'Troca Óleo', 'Freios', 'Revisão', 'Motor'],
+            datasets: [{
+                label: 'OS Realizadas',
+                data: [7, 15, 9, 10, 3],
+                backgroundColor: '#38bdf8',
+                borderRadius: 10
+            }]
+        },
+        options: {
+            plugins: { datalabels: { display: true, color: '#fff', anchor: 'end', align: 'top' } },
+            scales: { y: { display: false }, x: { grid: { display: false } } }
+        }
+    });
+
+    // Gráfico 4: Origem Faturamento
+    new Chart(document.getElementById('pieFaturamento'), {
+        type: 'pie',
+        data: {
+            labels: ['Mão de Obra', 'Venda de Peças'],
+            datasets: [{
+                data: [15200, 32920],
+                backgroundColor: ['#6366f1', '#38bdf8'],
+                borderWidth: 2, borderColor: '#020617'
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { position: 'bottom' },
+                datalabels: {
+                    color: '#fff', font: { size: 14 },
+                    formatter: (v, ctx) => {
+                        let sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                        return (v * 100 / sum).toFixed(0) + "%";
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
