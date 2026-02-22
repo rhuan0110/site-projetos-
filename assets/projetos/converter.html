@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Converter Imagem para PDF Online Grátis | ConvertPro</title>
+
+<meta name="description" content="Converta imagem para PDF online grátis. Transforme JPG ou PNG em PDF com qualidade máxima, direto no navegador, sem cadastro e sem instalação.">
+<meta name="keywords" content="converter imagem para pdf, jpg para pdf online, transformar foto em pdf, converter png para pdf grátis">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+/* === CSS UNIFICADO === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    color: white;
+    scroll-behavior: smooth;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #00f5ff;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00f5ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.cta {
+    background: #00f5ff;
+    padding: 15px 30px;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.cta:hover {
+    background: white;
+}
+
+.tools {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.tool-card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+}
+
+.tool-card a {
+    display: inline-block;
+    margin-top: 15px;
+    background: #00f5ff;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.converter-box {
+    max-width: 600px;
+    margin: 80px auto;
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+}
+
+input {
+    margin: 20px 0;
+}
+
+button {
+    background: #00f5ff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+}
+
+.ads {
+    margin-top: 40px;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">Convert<span>Pro</span></div>
+    <nav>
+        <a href="#hero">Início</a>
+        <a href="#converter">Imagem → PDF</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#privacidade">Privacidade</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <h1>Converter Imagem para PDF Online Grátis</h1>
+    <p>Transforme JPG ou PNG em PDF com qualidade máxima. 100% gratuito, rápido e seguro.</p>
+    <a href="#converter" class="cta">Converter Agora</a>
+</section>
+
+<!-- CONVERSOR -->
+<section class="converter-box" id="converter">
+    <h2>Converter Imagem para PDF</h2>
+    <p>Selecione sua imagem e gere um PDF instantaneamente.</p>
+
+    <input type="file" id="fileInput" accept="image/*">
+    <button onclick="converter()">Converter Agora</button>
+
+    <p id="status"></p>
+
+    <div class="ads">
+        Espaço para anúncios
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section class="content" id="sobre" style="padding: 40px 10%;">
+    <h2>Como Converter Imagem para PDF Online</h2>
+    <p>Nosso conversor de imagem para PDF permite transformar arquivos JPG ou PNG em documentos PDF em poucos segundos. Basta selecionar sua imagem, clicar em converter e baixar o arquivo pronto.</p>
+
+    <h2>Por que usar nosso conversor?</h2>
+    <ul>
+        <li>✔ Conversão rápida e automática</li>
+        <li>✔ Sem necessidade de cadastro</li>
+        <li>✔ Funciona direto no navegador</li>
+        <li>✔ Compatível com celular e computador</li>
+        <li>✔ 100% gratuito</li>
+    </ul>
+
+    <h2>É seguro converter imagem para PDF aqui?</h2>
+    <p>Sim. Seus arquivos não são armazenados em nossos servidores. Todo o processo acontece de forma segura e temporária.</p>
+
+    <h2>Perguntas Frequentes</h2>
+    <h3>Posso converter JPG para PDF grátis?</h3>
+    <p>Sim, nosso conversor é totalmente gratuito.</p>
+
+    <h3>Funciona no celular?</h3>
+    <p>Sim, você pode converter imagem para PDF pelo celular sem instalar nenhum aplicativo.</p>
+</section>
+
+<!-- FERRAMENTA CARD -->
+<section class="tools">
+    <div class="tool-card">
+        <h3>Converter Imagem para PDF</h3>
+        <p>Transforme suas fotos em PDF de forma rápida e profissional.</p>
+        <a href="#converter">Usar ferramenta</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="privacidade" style="text-align:center; padding:20px;">
+    <p>© 2026 ConvertPro - Todos os direitos reservados</p>
+</footer>
+
+<!-- JS -->
+<script>
+async function converter() {
+    const fileInput = document.getElementById("fileInput");
+    const status = document.getElementById("status");
+
+    if (!fileInput.files.length) {
+        status.innerText = "Selecione uma imagem primeiro.";
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+
+    img.onload = () => {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+
+        const width = pdf.internal.pageSize.getWidth();
+        const height = (img.height * width) / img.width;
+
+        pdf.addImage(img, "JPEG", 0, 0, width, height);
+        pdf.save("convertpro.pdf");
+
+        status.innerText = "PDF gerado com sucesso!";
+    };
+}
+</script>
+
+</body>
+</html>

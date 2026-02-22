@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Executivo</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#0b132b,#1c2541);
+    color:#fff;
+}
+
+/* BOTÃO MENU */
+.menu-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#4cc9f0;
+    border:none;
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    z-index:1100;
+    transition:.3s;
+}
+
+.menu-btn:hover{
+    background:#72efdd;
+}
+
+/* SIDEBAR MODERNA */
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:280px;
+    height:100%;
+    backdrop-filter:blur(20px);
+    background:rgba(11,19,43,0.85);
+    padding:30px 25px;
+    transform:translateX(-100%);
+    transition:transform .6s cubic-bezier(.77,0,.18,1);
+    z-index:1000;
+    box-shadow:8px 0 40px rgba(0,0,0,.6);
+}
+
+.sidebar.open{
+    transform:translateX(0);
+}
+
+.sidebar h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:#4cc9f0;
+    margin-bottom:25px;
+}
+
+.report-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    opacity:.85;
+    transition:.3s;
+}
+
+.report-item:hover{
+    opacity:1;
+    padding-left:6px;
+}
+
+.report-label{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.report-value{
+    font-weight:600;
+    font-size:12px;
+    color:#fff;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{text-align:center;}
+
+.kpis{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.07);
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.12);
+}
+
+.card p{
+    font-size:1.4rem;
+    color:#4cc9f0;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+    gap:20px;
+}
+
+.chart-container{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:12px;
+    height:320px;
+    overflow:hidden;
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+<h2>Relatórios Executivos</h2>
+
+<div class="report-item">
+    <div class="report-label">🏆 Produto líder</div>
+    <div class="report-value">Ômega 3</div>
+</div>
+
+<div class="report-item">
+    <div class="report-label">🥇 Melhor unidade</div>
+    <div class="report-value">Unidade 02</div>
+</div>
+
+<div class="report-item">
+    <div class="report-label">📉 Menor faturamento</div>
+    <div class="report-value">Unidade 03</div>
+</div>
+
+<div class="report-item">
+    <div class="report-label">📊 Total registros</div>
+    <div class="report-value">98</div>
+</div>
+
+<div class="report-item">
+    <div class="report-label">💰 Receita total</div>
+    <div class="report-value">R$ 18.545,71</div>
+</div>
+
+<div class="report-item">
+    <div class="report-label">💸 Custo total</div>
+    <div class="report-value">R$ 12.411,55</div>
+</div>
+
+</div>
+
+<div class="container">
+<h1>Dashboard Executivo</h1>
+
+<div class="kpis">
+<div class="card"><h3>Receita Total</h3><p>R$ 18.545,71</p></div>
+<div class="card"><h3>Custo Total</h3><p>R$ 12.411,55</p></div>
+<div class="card"><h3>Total Registros</h3><p>98</p></div>
+<div class="card"><h3>Pedidos Únicos</h3><p>84</p></div>
+<div class="card"><h3>Ticket Médio</h3><p>R$ 220,78</p></div>
+</div>
+
+<div class="grid">
+<div class="chart-container">
+<h3>Faturamento por Intervalo</h3>
+<canvas id="linha"></canvas>
+</div>
+
+<div class="chart-container">
+<canvas id="lojas"></canvas>
+</div>
+
+<div class="chart-container">
+<canvas id="produtos"></canvas>
+</div>
+
+<div class="chart-container">
+<canvas id="custovsvenda"></canvas>
+</div>
+</div>
+</div>
+
+<script>
+Chart.defaults.color="#fff";
+Chart.defaults.maintainAspectRatio=false;
+
+function toggleSidebar(){
+document.getElementById("sidebar").classList.toggle("open");
+}
+
+function formatBRL(value){
+return "R$ " + value.toLocaleString("pt-BR",{minimumFractionDigits:2});
+}
+
+/* GRÁFICO LINHA */
+const ctxLinha = document.getElementById("linha").getContext("2d");
+const gradient = ctxLinha.createLinearGradient(0,0,0,300);
+gradient.addColorStop(0,"rgba(76,201,240,0.7)");
+gradient.addColorStop(1,"rgba(76,201,240,0.05)");
+
+new Chart(ctxLinha,{
+type:"line",
+data:{
+labels:["1–5","6–10","11–15","16–20","21–25","26–30"],
+datasets:[{
+label:"Faturamento",
+data:[3200,4100,5800,5200,6300,6800],
+borderColor:"#4cc9f0",
+backgroundColor:gradient,
+pointBackgroundColor:"#fff",
+pointRadius:5,
+pointHoverRadius:8,
+tension:.4,
+fill:true
+}]
+},
+options:{
+animation:{duration:1500},
+plugins:{
+tooltip:{
+callbacks:{label:(ctx)=> formatBRL(ctx.raw)}
+},
+legend:{display:false}
+},
+layout:{padding:10},
+scales:{
+y:{
+beginAtZero:true,
+grace:"10%",
+ticks:{callback:(value)=> formatBRL(value)}
+}
+}
+}
+});
+
+/* LOJAS */
+new Chart(document.getElementById("lojas"),{
+type:"bar",
+data:{
+labels:["Unidade 02","Unidade 01","Unidade 04","Unidade 03"],
+datasets:[{
+data:[5664.69,4932.80,4111.43,3836.79],
+backgroundColor:"#4cc9f0",
+borderRadius:6
+}]
+},
+options:{
+plugins:{
+tooltip:{callbacks:{label:(ctx)=> formatBRL(ctx.raw)}},
+legend:{display:false}
+},
+scales:{
+y:{beginAtZero:true,ticks:{callback:(value)=> formatBRL(value)}}
+}
+}
+});
+
+/* PRODUTOS */
+new Chart(document.getElementById("produtos"),{
+type:"pie",
+data:{
+labels:["Ômega 3","Creatina","Pré-treino","Coenzima Q10","Pasta Amendoim"],
+datasets:[{
+data:[7828.85,6640.33,2739.23,1114.62,222.68],
+backgroundColor:["#4cc9f0","#4895ef","#4361ee","#3a0ca3","#7209b7"]
+}]
+},
+options:{
+plugins:{
+tooltip:{
+callbacks:{
+label:(ctx)=> ctx.label + ": " + formatBRL(ctx.raw)
+}
+}
+}
+}
+});
+
+/* RECEITA VS CUSTO */
+new Chart(document.getElementById("custovsvenda"),{
+type:"doughnut",
+data:{
+labels:["Receita","Custo"],
+datasets:[{
+data:[18545.71,12411.55],
+backgroundColor:["#4cc9f0","#ef476f"],
+hoverOffset:15
+}]
+},
+options:{
+cutout:"65%",
+plugins:{
+tooltip:{
+callbacks:{
+label:(ctx)=> ctx.label + ": " + formatBRL(ctx.raw)
+}
+}
+}
+}
+});
+</script>
+
+</body>
+</html>
