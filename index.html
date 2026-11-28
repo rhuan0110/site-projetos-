@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio de Rhuan Henrique — Desenvolvedor Front-end.">
+<meta name="theme-color" content="#080808">
+<title>Rhuan Henrique | Front-end Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070707;
+  --bg2:#0b0b0b;
+  --panel:#101010;
+  --panel2:#141414;
+  --gold:#d7ad55;
+  --gold2:#f0cc79;
+  --gold-soft:rgba(215,173,85,.14);
+  --white:#f5f2ea;
+  --muted:#98948b;
+  --line:rgba(255,255,255,.09);
+  --green:#79d99b;
+  --red:#ef7777;
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;
+  line-height:1.6;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-3;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(215,173,85,.08),transparent 30%),
+    radial-gradient(circle at 80% 55%,rgba(215,173,85,.045),transparent 28%);
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:.17;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black 0%,transparent 78%);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+::selection{background:var(--gold);color:#090909}
+.container{width:min(calc(100% - 40px),var(--max));margin:auto}
+
+/* NAV */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,7,7,.82);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{
+  width:36px;height:36px;border:1px solid rgba(215,173,85,.65);border-radius:8px;
+  display:grid;place-items:center;color:var(--gold2);font:600 11px "JetBrains Mono";
+  background:linear-gradient(135deg,rgba(215,173,85,.12),transparent);
+}
+.logo strong{font-size:13px;letter-spacing:.3px}
+.logo small{display:block;color:#77736c;font:400 9px "JetBrains Mono";margin-top:-2px}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{font:500 11px "JetBrains Mono";color:#85817a;transition:.25s}
+.navlinks a:hover{color:var(--gold2)}
+.github-btn{
+  border:1px solid rgba(215,173,85,.42);padding:9px 13px;border-radius:7px;
+  color:var(--gold2)!important;background:rgba(215,173,85,.055);
+}
+.menu{display:none;background:none;border:0;color:white}
+
+/* HERO */
+.hero{min-height:calc(100vh - 72px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px;padding:75px 0 90px}
+.kicker{font:500 11px "JetBrains Mono";color:var(--gold);letter-spacing:2px;margin-bottom:22px}
+.kicker span{color:#77736c}
+.hero h1{font-size:clamp(46px,7vw,86px);line-height:.94;letter-spacing:-4px;font-weight:800;max-width:820px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .desc{color:var(--muted);font-size:15px;max-width:620px;margin-top:25px}
+.actions{display:flex;gap:11px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border-radius:7px;
+  font-size:11px;font-weight:700;border:1px solid var(--line);transition:.25s
+}
+.btn-gold{background:var(--gold);color:#0a0907;border-color:var(--gold);box-shadow:0 12px 35px rgba(215,173,85,.13)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-dark{background:#101010;color:#ddd8ce}
+.btn-dark:hover{border-color:rgba(215,173,85,.4);transform:translateY(-2px)}
+.mini-stats{display:flex;gap:28px;margin-top:40px}
+.mini-stats b{display:block;font:600 14px "JetBrains Mono";color:#e8e1d3}
+.mini-stats span{font-size:9px;color:#706c65}
+
+/* TERMINAL */
+.terminal-wrap{position:relative}
+.terminal{
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0b0b0b;
+  box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 50px rgba(215,173,85,.035);
+  overflow:hidden;transform:rotate(1.5deg);transition:.4s
+}
+.terminal:hover{transform:rotate(0) translateY(-4px);border-color:rgba(215,173,85,.32)}
+.termbar{height:40px;background:#111;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#3a3937}
+.term-title{margin:auto;color:#66625d;font:400 9px "JetBrains Mono"}
+.term-body{padding:25px 22px 30px;min-height:330px}
+.line{font:400 11px/2.2 "JetBrains Mono";white-space:nowrap}
+.prompt{color:var(--gold)}.cmd{color:#e9e5dc}.muted{color:#6f6a62}.green{color:var(--green)}.red{color:var(--red)}
+.gold{color:var(--gold2)}.cursor{display:inline-block;width:7px;height:13px;background:var(--gold);vertical-align:-2px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.terminal-badge{
+  position:absolute;right:-18px;bottom:-20px;background:#111;border:1px solid rgba(215,173,85,.35);
+  padding:13px 15px;border-radius:9px;font:500 9px "JetBrains Mono";color:#c9c2b5
+}
+.terminal-badge b{color:var(--gold2);display:block;font-size:11px}
+
+/* SECTIONS */
+section{padding:115px 0}
+.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}
+.overline{font:500 10px "JetBrains Mono";letter-spacing:2px;color:var(--gold);margin-bottom:12px}
+h2{font-size:clamp(31px,5vw,52px);letter-spacing:-2px;line-height:1.03}
+h2 span{color:var(--gold2)}
+.section-note{color:#77736c;font-size:11px;max-width:350px;text-align:right}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.about-panel{border-left:1px solid rgba(215,173,85,.45);padding-left:25px}
+.about-panel p{color:#9d988e;font-size:14px;margin-bottom:20px}
+.about-panel .lead{color:#ddd7ca;font-size:18px;line-height:1.6}
+.code-card{
+  border:1px solid var(--line);background:linear-gradient(145deg,#0d0d0d,#101010);
+  border-radius:10px;padding:22px;font:400 10px/2 "JetBrains Mono";color:#88837b
+}
+.code-card .key{color:var(--gold)}.code-card .value{color:#d7d0c3}.code-card .comment{color:#514d47}
+
+/* STACK */
+.stack-section{background:#090909;border-block:1px solid var(--line)}
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stack{
+  padding:23px;border:1px solid var(--line);background:#0e0e0e;border-radius:10px;
+  transition:.3s;min-height:185px
+}
+.stack:hover{border-color:rgba(215,173,85,.35);transform:translateY(-4px)}
+.stack-num{font:400 9px "JetBrains Mono";color:#5c5852}
+.stack h3{font-size:16px;margin:25px 0 8px}
+.stack p{color:#77736c;font-size:10px;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}
+.tags span{font:400 8px "JetBrains Mono";padding:5px 7px;border:1px solid #272522;border-radius:4px;color:#9d978b}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.project{
+  min-height:330px;border:1px solid var(--line);background:#0e0e0e;border-radius:10px;
+  padding:24px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:.3s;position:relative;overflow:hidden
+}
+.project:before{content:"";position:absolute;inset:auto -20% -60% -20%;height:180px;background:radial-gradient(circle,rgba(215,173,85,.09),transparent 65%);pointer-events:none}
+.project:hover{transform:translateY(-5px);border-color:rgba(215,173,85,.38)}
+.project.featured{grid-column:span 2;min-height:370px}
+.project-meta{display:flex;justify-content:space-between;align-items:center;font:400 9px "JetBrains Mono";color:#6d6861}
+.project-meta .type{color:var(--gold)}
+.project h3{font-size:25px;letter-spacing:-.7px;margin-top:25px}
+.project p{color:#88837b;font-size:11px;max-width:650px;margin-top:10px}
+.project-stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.project-stack span{font:400 8px "JetBrains Mono";color:#aaa397;border:1px solid #292724;border-radius:4px;padding:5px 7px}
+.project-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.project-link{font:600 10px "JetBrains Mono";color:var(--gold2)}
+.project-link:hover{text-decoration:underline}
+
+/* GITHUB */
+.github-section{padding-top:25px}
+.github-box{
+  border:1px solid rgba(215,173,85,.25);background:linear-gradient(110deg,#0e0e0e,#12100b);
+  border-radius:12px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:25px
+}
+.github-box h3{font-size:21px;letter-spacing:-.5px}
+.github-box p{font-size:11px;color:#827d74;margin-top:6px}
+
+/* CONTACT */
+.contact{padding-top:75px}
+.contact-box{text-align:center;border-top:1px solid var(--line);padding-top:80px}
+.contact-box h2{font-size:clamp(39px,6vw,67px)}
+.contact-box p{color:#7d7870;font-size:12px;margin:17px auto 27px;max-width:480px}
+.contact-actions{display:flex;justify-content:center;gap:10px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);margin-top:90px;padding:23px 0;color:#5e5a54;font:400 9px "JetBrains Mono"}
+.footer-inner{display:flex;justify-content:space-between}
+.footer-inner a{margin-left:18px}.footer-inner a:hover{color:var(--gold2)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.show{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:60px}
+  .terminal-wrap{max-width:650px}
+  .about{grid-template-columns:1fr;gap:35px}
+  .stack-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+  .container{width:min(calc(100% - 28px),var(--max))}
+  .navlinks{display:none}
+  .menu{display:block;font-size:22px}
+  .navlinks.mobile{display:flex;position:absolute;top:72px;left:14px;right:14px;background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:14px;flex-direction:column;gap:12px}
+  .navlinks.mobile .github-btn{text-align:center}
+  .hero{min-height:auto;padding:65px 0 75px;gap:50px}
+  .hero h1{font-size:50px;letter-spacing:-2.8px}
+  .hero .desc{font-size:13px}
+  .mini-stats{gap:18px}
+  .terminal{transform:none}
+  .terminal-badge{right:5px}
+  section{padding:85px 0}
+  .section-top{display:block}.section-note{text-align:left;margin-top:15px}
+  .about-panel{padding-left:18px}
+  .about-panel .lead{font-size:16px}
+  .stack-grid,.projects-grid{grid-template-columns:1fr}
+  .project.featured{grid-column:auto}
+  .project h3{font-size:21px}
+  .github-box{display:block;padding:25px}.github-box .btn{margin-top:20px}
+  .contact-actions{flex-direction:column;align-items:stretch}
+  .footer-inner{display:block}.footer-inner div{margin-top:10px}.footer-inner a{margin:0 18px 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+
+<body>
+<header>
+  <nav class="nav container">
+    <a class="logo" href="#inicio">
+      <span class="logo-mark">RH</span>
+      <span><strong>Rhuan Henrique</strong><small>front-end developer</small></span>
+    </a>
+
+    <button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+
+    <div class="navlinks" id="navLinks">
+      <a href="#sobre">sobre</a>
+      <a href="#stack">stack</a>
+      <a href="#projetos">projetos</a>
+      <a href="#contato">contato</a>
+      <a class="github-btn" href="https://github.com/rhuan0110" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero container" id="inicio">
+  <div class="reveal">
+    <div class="kicker">01 <span>/</span> FRONT-END DEVELOPER</div>
+    <h1>Eu crio interfaces que <em>funcionam.</em></h1>
+    <p class="desc">
+      Desenvolvedor focado em Front-end, JavaScript e aplicações web responsivas.
+      Gosto de transformar problemas reais em experiências digitais simples, rápidas e bem construídas.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-gold" href="#projetos">Explorar projetos →</a>
+      <a class="btn btn-dark" href="https://github.com/rhuan0110" target="_blank" rel="noopener">Ver GitHub</a>
+    </div>
+
+    <div class="mini-stats">
+      <div><b>JS</b><span>JavaScript</span></div>
+      <div><b>REST</b><span>APIs</span></div>
+      <div><b>UI</b><span>Responsivo</span></div>
+    </div>
+  </div>
+
+  <div class="terminal-wrap reveal">
+    <div class="terminal">
+      <div class="termbar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="term-title">rhuan@portfolio: ~</div>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">rhuan@dev</span><span class="muted">:</span><span class="gold">~</span><span class="muted">$</span> <span class="cmd">whoami</span></div>
+        <div class="line"><span class="green">→</span> Rhuan Henrique</div>
+        <br>
+        <div class="line"><span class="prompt">rhuan@dev</span><span class="muted">:</span><span class="gold">~</span><span class="muted">$</span> <span class="cmd">cat role.txt</span></div>
+        <div class="line"><span class="green">→</span> Front-end Developer</div>
+        <br>
+        <div class="line"><span class="prompt">rhuan@dev</span><span class="muted">:</span><span class="gold">~</span><span class="muted">$</span> <span class="cmd">ls skills/</span></div>
+        <div class="line"><span class="gold">html/</span> &nbsp; <span class="gold">css/</span> &nbsp; <span class="gold">javascript/</span></div>
+        <div class="line"><span class="gold">api/</span> &nbsp;&nbsp; <span class="gold">git/</span> &nbsp;&nbsp; <span class="gold">sql/</span></div>
+        <br>
+        <div class="line"><span class="prompt">rhuan@dev</span><span class="muted">:</span><span class="gold">~</span><span class="muted">$</span> <span class="cmd">npm run build</span></div>
+        <div class="line"><span class="green">✔ ready</span> <span class="muted">— interface online</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+    <div class="terminal-badge"><b>available</b>for new opportunities</div>
+  </div>
+</section>
+
+<section id="sobre" class="container">
+  <div class="section-top reveal">
+    <div><div class="overline">02 / SOBRE MIM</div><h2>Um pouco além<br>do <span>código.</span></h2></div>
+    <p class="section-note">Tecnologia, curiosidade e prática para resolver problemas reais.</p>
+  </div>
+
+  <div class="about">
+    <div class="about-panel reveal">
+      <p class="lead">
+        Sou estudante de Sistemas de Informação, formado tecnicamente em Desenvolvimento de Sistemas
+        e atualmente focado em construir minha carreira como Desenvolvedor Front-end.
+      </p>
+      <p>
+        Minha base está em HTML, CSS e JavaScript, com experiência em APIs REST, JSON, Git/GitHub,
+        SQL e desenvolvimento de aplicações web responsivas.
+      </p>
+      <p>
+        Também atuo profissionalmente com suporte tecnológico. Essa experiência me aproxima de problemas
+        reais de TI e fortalece minha capacidade de investigar, testar e encontrar soluções.
+      </p>
+    </div>
+
+    <div class="code-card reveal">
+      <div><span class="comment">// rhuan.config.js</span></div>
+      <div><span class="key">const</span> developer = {</div>
+      <div>&nbsp;&nbsp;<span class="key">name:</span> <span class="value">"Rhuan Henrique"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="key">focus:</span> <span class="value">"Front-end"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="key">education:</span> <span class="value">"Sistemas de Informação"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="key">stack:</span> <span class="value">["HTML","CSS","JavaScript"]</span>,</div>
+      <div>&nbsp;&nbsp;<span class="key">tools:</span> <span class="value">["Git","GitHub","Vercel"]</span>,</div>
+      <div>&nbsp;&nbsp;<span class="key">location:</span> <span class="value">"São Paulo - SP"</span></div>
+      <div>};</div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="stack-section">
+<div class="container">
+  <div class="section-top reveal">
+    <div><div class="overline">03 / STACK</div><h2>O que eu uso para <span>construir.</span></h2></div>
+    <p class="section-note">Sem exagerar no número de tecnologias. Foco no que realmente faz parte do meu caminho.</p>
+  </div>
+
+  <div class="stack-grid">
+    <article class="stack reveal"><span class="stack-num">01</span><h3>Front-end</h3><p>Construção de interfaces web responsivas e experiências digitais.</p><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span></div></article>
+    <article class="stack reveal"><span class="stack-num">02</span><h3>Integrações</h3><p>Comunicação entre aplicações e serviços externos.</p><div class="tags"><span>REST</span><span>JSON</span><span>APIs</span></div></article>
+    <article class="stack reveal"><span class="stack-num">03</span><h3>Dev Tools</h3><p>Versionamento, publicação e organização dos projetos.</p><div class="tags"><span>Git</span><span>GitHub</span><span>Vercel</span></div></article>
+    <article class="stack reveal"><span class="stack-num">04</span><h3>Complementar</h3><p>Conhecimentos que apoiam a construção das aplicações.</p><div class="tags"><span>SQL</span><span>Banco de dados</span><span>Chart.js</span></div></article>
+  </div>
+</div>
+</section>
+
+<section id="projetos" class="container">
+  <div class="section-top reveal">
+    <div><div class="overline">04 / PROJETOS</div><h2>Projetos que mostram<br>o que eu <span>faço.</span></h2></div>
+    <p class="section-note">Projetos desenvolvidos para praticar programação e resolver necessidades reais.</p>
+  </div>
+
+  <div class="projects-grid">
+    <article class="project featured reveal">
+      <div>
+        <div class="project-meta"><span class="type">SISTEMA WEB</span><span>01</span></div>
+        <h3>Sistema de Chamados</h3>
+        <p>
+          Sistema web para registrar e acompanhar problemas de equipamentos, com organização de chamados,
+          status e informações do atendimento. Projeto desenvolvido com foco em uma experiência de uso semelhante a um CRM.
+        </p>
+        <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>SQLite</span></div>
+      </div>
+      <div class="project-bottom">
+        <span class="muted" style="font:9px 'JetBrains Mono';color:#625e57">projeto de prática profissional</span>
+        <a class="project-link" href="https://github.com/rhuan0110" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div>
+        <div class="project-meta"><span class="type">WEB APP</span><span>02</span></div>
+        <h3>Sistema de Controle de Equipamentos</h3>
+        <p>Aplicação para organizar equipamentos, solicitações, entregas, devoluções e histórico.</p>
+        <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQLite</span></div>
+      </div>
+      <div class="project-bottom"><span></span><a class="project-link" href="https://github.com/rhuan0110" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+
+    <article class="project reveal">
+      <div>
+        <div class="project-meta"><span class="type">FRONT-END</span><span>03</span></div>
+        <h3>PrimeSites</h3>
+        <p>Projetos e experiências de criação de sites, landing pages e interfaces para negócios.</p>
+        <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div>
+      </div>
+      <div class="project-bottom"><span></span><a class="project-link" href="https://github.com/rhuan0110" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+  </div>
+
+  <div class="github-section">
+    <div class="github-box reveal">
+      <div>
+        <h3>Mais código no GitHub.</h3>
+        <p>Veja meus repositórios, projetos e minha evolução como desenvolvedor.</p>
+      </div>
+      <a class="btn btn-gold" href="https://github.com/rhuan0110" target="_blank" rel="noopener">Abrir GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact container">
+  <div class="contact-box reveal">
+    <div class="overline">05 / CONTATO</div>
+    <h2>Vamos construir algo<br><span>bom juntos.</span></h2>
+    <p>Estou aberto a oportunidades de Desenvolvimento Front-end e projetos web.</p>
+    <div class="contact-actions">
+      <a class="btn btn-gold" href="https://wa.me/5511964409688" target="_blank" rel="noopener">WhatsApp ↗</a>
+      <a class="btn btn-dark" href="mailto:dr.rhuan3341@gmail.com">Enviar e-mail</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Rhuan Henrique</span>
+    <div>
+      <a href="https://github.com/rhuan0110" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/rhuan-henrique-fidelis-de-jesus-25446a237/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => nav.classList.toggle("mobile"));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("mobile")));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.12});
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>
